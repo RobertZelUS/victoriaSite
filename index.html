@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VICTORIA TATRENKO | DANCE</title>
+    <style>
+        /* Базовые сбросы и переменные */
+        :root {
+            --bg: #eceae8; /* Благородный светло-серый журнальный фон */
+            --text: #111;
+            --accent: #d84315; /* Энергичный оранжево-красный акцент */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            overflow-x: hidden;
+            cursor: none; /* Скрываем стандартный курсор для ПК */
+        }
+
+        /* КАСТОМНЫЙ КУРСОР */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(17, 17, 17, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        /* НАВИГАЦИЯ */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: difference;
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* ТИПОГРАФИКА */
+        h1, h2, h3 {
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .title-huge {
+            font-size: clamp(4rem, 10vw, 12rem);
+            font-weight: 900;
+            letter-spacing: -2px;
+        }
+
+        .section-title {
+            font-size: clamp(3rem, 6vw, 6rem);
+            font-weight: 900;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid var(--text);
+            padding-bottom: 1rem;
+        }
+
+        /* ГЛАВНЫЙ ЭКРАН (HERO) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            background-image: url('image.png'); /* Укажите ваш путь к фону, если нужен */
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-text-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            color: #fff;
+            text-shadow: 
+                -1px -1px 0 var(--text),  
+                 1px -1px 0 var(--text),
+                -1px  1px 0 var(--text),
+                 1px  1px 0 var(--text);
+            z-index: 1;
+            opacity: 0.2;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            z-index: 2;
+            width: 320px;
+            height: 480px;
+            overflow: hidden;
+            border-radius: 200px 200px 0 0;
+            background: #ccc;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .hero-info {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 3;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            max-width: 300px;
+            line-height: 1.4;
+        }
+
+        /* БЕГУЩАЯ СТРОКА (MARQUEE) */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background: var(--text);
+            color: var(--bg);
+            padding: 1.5rem 0;
+            margin: 5rem 0;
+        }
+
+        .marquee-content {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+            font-size: 3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .marquee-content span {
+            margin-right: 2rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ОБЩИЙ КОНТЕЙНЕР ДЛЯ СЕКЦИЙ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        /* СЕКЦИЯ ОБО МНЕ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .about-text p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+            color: #333;
+        }
+
+        .about-text span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        /* АСИММЕТРИЧНАЯ ГАЛЕРЕЯ (В ходе работы) */
+        .gallery-editorial {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            margin-top: 5rem;
+        }
+
+        .pic-box {
+            position: relative;
+            overflow: hidden;
+            background: #ddd;
+        }
+
+        .pic-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 0.5s ease, transform 0.5s ease;
+        }
+
+        .pic-box:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.03);
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            color: #fff;
+            font-weight: bold;
+            text-transform: uppercase;
+            mix-blend-mode: difference;
+        }
+
+        .pic-1 { grid-column: 1 / 7; height: 600px; }
+        .pic-2 { grid-column: 7 / 13; height: 600px; padding: 3rem; background: var(--text); color: var(--bg); display: flex; flex-direction: column; justify-content: center; }
+        
+        .pic-2 ul { margin-left: 2rem; margin-top: 1rem; margin-bottom: 2rem; font-size: 1.2rem; line-height: 1.8; }
+        .pic-2 p { font-size: 1.5rem; line-height: 1.4; }
+
+        /* НАВЫКИ */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            border-top: 2px solid var(--text);
+            padding-top: 1.5rem;
+        }
+
+        .skill-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ОБРАЗОВАНИЕ (Аккордеон) */
+        .accordion {
+            margin-top: 3rem;
+        }
+
+        details {
+            border-bottom: 1px solid var(--text);
+            padding: 1.5rem 0;
+        }
+
+        summary {
+            font-size: clamp(1.5rem, 3vw, 3rem);
+            font-weight: bold;
+            cursor: pointer;
+            list-style: none;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker { display: none; }
+        
+        summary::after {
+            content: '+';
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        .details-content {
+            padding-top: 1.5rem;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #444;
+            max-width: 800px;
+        }
+
+        /* ДОСТИЖЕНИЯ */
+        .achievements-list {
+            margin-top: 3rem;
+            counter-reset: ach-counter;
+        }
+
+        .ach-item {
+            position: relative;
+            padding: 2rem 0 2rem 4rem;
+            border-bottom: 1px solid #ccc;
+            font-size: 1.5rem;
+            line-height: 1.4;
+        }
+
+        .ach-item::before {
+            counter-increment: ach-counter;
+            content: "0" counter(ach-counter);
+            position: absolute;
+            left: 0;
+            top: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* КОНТАКТЫ & ФУТЕР */
+        .contact {
+            padding: 10rem 2rem;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: clamp(3rem, 8vw, 8rem);
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .contact-links a {
+            font-size: 1.5rem;
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .contact-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-copy {
+            text-transform: uppercase;
+            font-weight: bold;
+            opacity: 0.5;
+        }
+
+        /* Анимации при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Адаптив под мобилки */
+        @media (max-width: 900px) {
+            .about-grid, .gallery-editorial {
+                display: flex;
+                flex-direction: column;
+            }
+            .nav-links { display: none; }
+            .hero-image-wrapper { width: 250px; height: 350px; }
+            .pic-box { height: auto !important; min-height: 400px; margin-top: 0 !important; }
+            .cursor-dot, .cursor-outline { display: none; } 
+            body { cursor: auto; }
+            .hero-info { max-width: 100%; bottom: 1rem; left: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot" data-cursor></div>
+    <div class="cursor-outline" data-cursor></div>
+
+    <nav>
+        <div class="nav-phone">ВИКА</div>
+        <ul class="nav-links">
+            <li><a href="#about">Обо мне</a></li>
+            <li><a href="#skills">Навыки</a></li>
+            <li><a href="#education">Образование</a></li>
+            <li><a href="#achievements">Достижения</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text-bg title-huge">VICTORIA</div>
+        
+        <div class="hero-image-wrapper reveal active">
+            <img src="танцы.jpg" alt="Victoria Tatrenko">
+        </div>
+        
+        <div class="hero-info reveal active">
+            WHO'S THAT GIRL?<br><br>
+            Ты на сайте начинающего танцора и хореографа с горящими глазами и большими амбициями.<br>
+            Очень рада, что ты посетил мой сайт, давай познакомимся =>
+        </div>
+    </section>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>MOTION</span> <span>•</span>
+            <span>RHYTHM</span> <span>•</span>
+            <span>CHOREOGRAPHY</span> <span>•</span>
+            <span>BATTLES</span> <span>•</span>
+            <span>ART</span> <span>•</span>
+            <span>MOTION</span> <span>•</span>
+            <span>RHYTHM</span> <span>•</span>
+            <span>CHOREOGRAPHY</span> <span>•</span>
+            <span>BATTLES</span> <span>•</span>
+            <span>ART</span> <span>•</span>
+        </div>
+    </div>
+
+    <section id="about" class="container reveal">
+        <h2 class="section-title">ОБО МНЕ</h2>
+        <div class="about-grid">
+            <div class="about-title title-huge" style="font-size: clamp(2rem, 4vw, 4rem);">
+                I SPEAK <br>THROUGH <br>MOVEMENT.
+            </div>
+            <div class="about-text">
+                <p>Меня зовут Вика, и вся моя жизнь связана с искусством.</p>
+                <p>Я погружена в ритм с детства и в 2025 году, набравшись опыта на мастер-классах, стала создавать <span>настоящие картины</span> через движения своего тела на сцене.</p>
+            </div>
+        </div>
+
+        <div class="gallery-editorial">
+            <div class="pic-box pic-1 reveal">
+                <img src="зал.jpg" alt="В процессе работы">
+                <div class="caption">Это, кстати, я в ходе работы</div>
+            </div>
+            <div class="pic-box pic-2 reveal">
+                <p>Я обожаю доставлять эстетическое удовольствие моим зрителям и постоянно ищу для этого новые и необычные способы:</p>
+                <ul>
+                    <li>экспериментирую с пластикой и выравниванием ритма</li>
+                    <li>работаю над различными техниками как фристайла, так и сложной хореографии</li>
+                    <li>подбираю определённую эмоцию и индивидуальную подачу под каждый трек.</li>
+                </ul>
+                <p style="color: var(--accent); font-weight: bold;">МОЯ ЦЕЛЬ - создать не только красивый и четкий номер, но и сделать зрителя счастливым.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="container reveal">
+        <h2 class="section-title">НАВЫКИ</h2>
+        <p style="font-size: 1.5rem; margin-bottom: 2rem; color: #555;">Прочитав информацию обо мне, ты уже понимаешь, что я могу тебе предложить...</p>
+        
+        <div class="skills-grid">
+            <div class="skill-card"><h3>База /<br>Хип-хоп</h3></div>
+            <div class="skill-card"><h3>Контемпорари /<br>Пластика</h3></div>
+            <div class="skill-card"><h3>Джаз-фанк /<br>High Heels</h3></div>
+            <div class="skill-card"><h3>Восстановление<br>баланса тела</h3></div>
+            <div class="skill-card"><h3>Лёгкая<br>импровизация</h3></div>
+            <div class="skill-card"><h3>Сложная<br>хореография</h3></div>
+            <div class="skill-card"><h3>Сценическая<br>подача</h3></div>
+            <div class="skill-card"><h3>Акварельный<br>флоу (Flow)</h3></div>
+        </div>
+    </section>
+
+    <section id="education" class="container reveal">
+        <h2 class="section-title">ОБРАЗОВАНИЕ</h2>
+        <p style="font-size: 1.5rem; color: #555;">Сейчас вы узнаете обо мне всё</p>
+
+        <div class="accordion">
+            <details>
+                <summary>САДИК</summary>
+                <div class="details-content">
+                    Я очень полюбила это место. Именно здесь появились мои первые друзья, с которыми я обожала бегать, играть и не давать воспитателям даже возможности отвлечься. Несмотря на такие прогулки, меня считали милой и послушной девочкой. Пожалуй, на этом и остановимся.
+                </div>
+            </details>
+
+            <details>
+                <summary>ШКОЛА</summary>
+                <div class="details-content">
+                    Четыре года начальной школы пролетели незаметно, но интересно. За всё это время у меня было три разных учителя... Но это не помешало окончить 4 класс на пятёрки. Потом началась средняя школа. Здесь мне понравилось намного больше. В конце 9 класса я получила красный аттестат, три ОГЭ сдала на пятёрки и один - на четвёрку. Сейчас учусь в 10 классе, поэтому у этой истории ещё будет продолжение)
+                </div>
+            </details>
+
+            <details>
+                <summary>ТАНЦЕВАЛЬНАЯ СТУДИЯ</summary>
+                <div class="details-content">
+                    Танцевать я начала лет с 5. Изначально родители меня отдали для общего развития, но лет в 9 что-то внутри меня перемкнуло и я захотела танцевать больше. Перешла в профильную студию и начала творить. Изучала всё: базу, изоляцию, партер, но хореография запала в душу. Там зародилась моя мечта — стать профессиональным танцором. Я погружаюсь в своё дело и творю!
+                </div>
+            </details>
+
+            <details>
+                <summary>МАСТЕР-КЛАССЫ</summary>
+                <div class="details-content">
+                    Я с 12 лет стала серьезно увлекаться танцами. Вначале у меня совершенно ничего не получалось, движения были зажатыми, но потом у меня появилась возможность посещать PRO-классы. Я учила связки днями и ночами, искала дополнительную информацию и закрепляла знания в зале. Классы мне дались легко, потому что горела и горю этим делом. Даже обучаясь в школе, я развиваюсь как танцор, чтобы мои номера смотрелись круто и радовали зрителей.
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <section id="achievements" class="container reveal">
+        <h2 class="section-title">ДОСТИЖЕНИЯ</h2>
+        <p style="font-size: 1.5rem; color: #555; margin-bottom: 1rem;">Скажу честно...</p>
+        <p style="font-size: 1.2rem; font-style: italic; color: var(--accent);">все достижения были получены в течение года</p>
+
+        <div class="achievements-list">
+            <div class="ach-item">Прошла интенсивный курс по сценической импровизации и музыкальности.</div>
+            <div class="ach-item">Разработала уникальный метод заучивания хореографии, который даёт стойкий результат.</div>
+            <div class="ach-item">Даже на сложных и ломаных битах создаю четкие акценты и правильную архитектуру танца.</div>
+            <div class="ach-item">Отработала на практике успешно пройденный курс по восстановлению физической формы после сложных тренировок.</div>
+            <div class="ach-item">Мои сольные выступления можно выставлять на фестивали, как художественные объекты.</div>
+            <div class="ach-item">Выработала технику изоляции, за счет которой создаётся невероятный визуальный эффект.</div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact reveal">
+        <p style="text-transform: uppercase; letter-spacing: 2px;">Не будем прощаться...</p>
+        <h2>LET'S DANCE</h2>
+        <p>Я всегда рада новым проектам...<br>Для меня будет удовольствием поработать с тобой <span style="color: var(--accent);">:)</span></p>
+        
+        <div class="contact-links">
+            <a href="https://t.me/tori_vi00" target="_blank">Телеграм</a>
+            <a href="mailto:victoriantat@gmail.com">Почта</a>
+        </div>
+
+        <div class="footer-copy">VIKA_DANCE. 2026</div>
+    </section>
+
+    <script>
+        // 1. Логика появления элементов при скролле (Reveal)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); 
+
+        // 2. Логика кастомного курсора
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+
+        window.addEventListener('mousemove', function(e) {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        const hoverElements = document.querySelectorAll('a, .pic-box, summary');
+        
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.backgroundColor = 'rgba(216, 67, 21, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.backgroundColor = 'transparent';
+            });
+        });
+    </script>
+</body>
+</html>
